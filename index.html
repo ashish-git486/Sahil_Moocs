@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NPTEL Online Certification</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: #e6e6e6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  .certificate-wrapper {
+    width: 1123px;
+    height: 794px;
+    background-color: #ffffff;
+    position: relative;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    padding: 14px;
+  }
+
+  /* Outer Border Frame */
+  .outer-border {
+    width: 100%;
+    height: 100%;
+    border: 2px solid #8c8c8c;
+    padding: 4px;
+    position: relative;
+  }
+
+  .inner-border {
+    width: 100%;
+    height: 100%;
+    border: 1px solid #b5b5b5;
+    position: relative;
+    background: #ffffff;
+  }
+
+  /* Subtle Watermark Pattern */
+  .watermark-bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    opacity: 0.06;
+    z-index: 0;
+  }
+
+  /* Top Logos Row */
+  .header-logos {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 18px 34px 0 34px;
+  }
+
+  /* SWAYAM Logo */
+  .swayam-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 155px;
+  }
+
+  /* NPTEL Logo */
+  .nptel-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 180px;
+  }
+
+  /* Skill India Logo */
+  .skill-india-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 145px;
+  }
+
+  /* Main Title Banner */
+  .title-section {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    margin-top: 8px;
+  }
+
+  .main-title {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    color: #203b73;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+
+  .sub-title {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333333;
+    margin-top: 3px;
+  }
+
+  /* Center Body & Photo Row */
+  .content-area {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 22px;
+    padding: 0 50px;
+  }
+
+  .center-text {
+    text-align: center;
+    flex: 1;
+    padding-left: 115px; /* Balances the right-side photo so text stays dead-center */
+  }
+
+  .awarded-label {
+    font-size: 16px;
+    color: #222222;
+    margin-bottom: 10px;
+  }
+
+  .candidate-name {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #111111;
+    letter-spacing: 0.6px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .completing-label {
+    font-size: 16px;
+    color: #222222;
+    margin-bottom: 10px;
+  }
+
+  .course-name {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #1a3365;
+    margin-bottom: 10px;
+  }
+
+  .score-line {
+    font-size: 16px;
+    color: #222222;
+    margin-bottom: 14px;
+  }
+
+  .score-line strong {
+    font-size: 18px;
+    font-weight: 700;
+    color: #000000;
+  }
+
+  /* Marks Breakdown Box */
+  .marks-table {
+    margin: 0 auto;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    color: #111111;
+  }
+
+  .marks-table td {
+    border: 1px solid #666666;
+    padding: 5px 14px;
+    text-align: center;
+    background-color: #fafafa;
+  }
+
+  .marks-table td.val {
+    font-weight: 700;
+    background-color: #ffffff;
+  }
+
+  /* Candidate Photo Box */
+  .photo-box {
+    width: 112px;
+    height: 136px;
+    border: 1px solid #555555;
+    padding: 2px;
+    background: #ffffff;
+    flex-shrink: 0;
+    margin-left: 10px;
+  }
+
+  .photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Course Meta & Institute Section */
+  .institute-section {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .candidates-count {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #222222;
+    margin-bottom: 8px;
+  }
+
+  .institute-name {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 21px;
+    font-weight: 700;
+    color: #1a3365;
+    margin-bottom: 4px;
+  }
+
+  .course-duration {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333333;
+  }
+
+  /* Signatures Row */
+  .signatures-row {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 14px 75px 0 75px;
+  }
+
+  .sig-block {
+    text-align: center;
+    width: 260px;
+  }
+
+  .sig-svg {
+    height: 44px;
+    margin: 0 auto 2px auto;
+    display: block;
+  }
+
+  .sig-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #111111;
+  }
+
+  .sig-title {
+    font-size: 12px;
+    color: #222222;
+    line-height: 1.3;
+  }
+
+  /* IIT Kanpur Center Emblem */
+  .iitk-emblem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Bottom Footer Metadata */
+  .footer-bar {
+    position: absolute;
+    bottom: 14px;
+    left: 28px;
+    right: 28px;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 1px solid #cccccc;
+    padding-top: 8px;
+    font-size: 12.5px;
+    color: #111111;
+  }
+
+  .roll-no {
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .verify-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .verify-text {
+    font-size: 11px;
+    color: #333333;
+    font-weight: 600;
+  }
+
+  .credits-text {
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  @media print {
+    body {
+      background: none;
+      padding: 0;
+    }
+    .certificate-wrapper {
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="certificate-wrapper">
+  <div class="outer-border">
+    <div class="inner-border">
+
+      <!-- Subtle Watermark -->
+      <div class="watermark-bg">
+        <svg width="460" height="460" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="90" fill="none" stroke="#1a3365" stroke-width="8"/>
+          <circle cx="100" cy="100" r="68" fill="none" stroke="#1a3365" stroke-width="3"/>
+          <polygon points="100,25 118,75 170,75 128,108 144,158 100,126 56,158 72,108 30,75 82,75" fill="#1a3365"/>
+        </svg>
+      </div>
+
+      <!-- Header Logos -->
+      <div class="header-logos">
+        <!-- Left: SWAYAM -->
+        <div class="swayam-logo">
+          <div style="font-size: 9px; font-weight: 700; color: #2a5b84; letter-spacing: 0.4px; margin-bottom: 2px;">FREE ONLINE EDUCATION</div>
+          <svg width="110" height="42" viewBox="0 0 140 50">
+            <circle cx="24" cy="25" r="16" fill="none" stroke="#1b75bc" stroke-width="3"/>
+            <path d="M14 25 Q24 10 34 25 Q24 40 14 25" fill="none" stroke="#f7941d" stroke-width="2.5"/>
+            <text x="46" y="31" font-family="Arial, sans-serif" font-size="20" font-weight="800" fill="#1b4f72">swayam</text>
+          </svg>
+          <div style="font-size: 10px; font-weight: 700; color: #d35400; margin-top: -2px;">शिक्षित भारत, उन्नत भारत</div>
+        </div>
+
+        <!-- Center: NPTEL -->
+        <div class="nptel-logo">
+          <svg width="150" height="52" viewBox="0 0 180 60">
+            <rect x="10" y="8" width="160" height="42" rx="4" fill="#ffffff"/>
+            <circle cx="34" cy="29" r="15" fill="#203b73"/>
+            <path d="M26 29 L34 20 L42 29 L34 38 Z" fill="#f39c12"/>
+            <text x="56" y="36" font-family="Arial, sans-serif" font-size="26" font-weight="900" fill="#203b73" letter-spacing="1">NPTEL</text>
+          </svg>
+        </div>
+
+        <!-- Right: Skill India -->
+        <div class="skill-india-logo">
+          <svg width="115" height="46" viewBox="0 0 140 55">
+            <path d="M25 38 C25 20, 48 15, 58 28" fill="none" stroke="#f39c12" stroke-width="4" stroke-linecap="round"/>
+            <path d="M32 42 C36 28, 55 24, 65 34" fill="none" stroke="#27ae60" stroke-width="4" stroke-linecap="round"/>
+            <text x="66" y="29" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#1a3365">Skill</text>
+            <text x="66" y="45" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#e67e22">India</text>
+          </svg>
+          <div style="font-size: 9.5px; font-weight: 700; color: #222222;">कौशल भारत - कुशल भारत</div>
+        </div>
+      </div>
+
+      <!-- Title -->
+      <div class="title-section">
+        <div class="main-title">NPTEL ONLINE CERTIFICATION</div>
+        <div class="sub-title">(Funded by the MoE, Govt. of India)</div>
+      </div>
+
+      <!-- Main Body & Photo -->
+      <div class="content-area">
+        <div class="center-text">
+          <div class="awarded-label">This certificate is awarded to</div>
+          <div class="candidate-name">SAHIL SINGH SAMANT</div>
+          <div class="completing-label">for successfully completing the course</div>
+          <div class="course-name">Enhancing Soft Skills and Personality</div>
+          <div class="score-line">with a consolidated score of <strong>55 %</strong></div>
+
+          <table class="marks-table">
+            <tr>
+              <td>Online Assignments</td>
+              <td class="val">24.67/25</td>
+              <td>Proctored Exam</td>
+              <td class="val">30/75</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="photo-box">
+          <img src="sahil_passport.jpeg" alt="Candidate Photo">
+        </div>
+      </div>
+
+      <!-- Institute & Session -->
+      <div class="institute-section">
+        <div class="candidates-count">Total number of candidates certified in this course: 17480</div>
+        <div class="institute-name">Indian Institute of Technology Kanpur</div>
+        <div class="course-duration">Sep-Nov 2026<br>(8 week course)</div>
+      </div>
+
+      <!-- Signatures & IITK Seal -->
+      <div class="signatures-row">
+        <!-- Left Signature -->
+        <div class="sig-block">
+          <svg class="sig-svg" width="140" height="44" viewBox="0 0 160 50">
+            <path d="M20 35 C30 12, 42 12, 36 35 C45 25, 58 22, 65 32 C72 22, 82 28, 92 30 C105 25, 120 34, 138 28" fill="none" stroke="#1a237e" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div class="sig-name">Prof. B. V. Ratish Kumar</div>
+          <div class="sig-title">Chairman, Centre for Continuing Education<br>IIT Kanpur</div>
+        </div>
+
+        <!-- Center IIT Kanpur Emblem -->
+        <div class="iitk-emblem">
+          <svg width="76" height="76" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="44" fill="none" stroke="#1a3365" stroke-width="3"/>
+            <circle cx="50" cy="50" r="34" fill="none" stroke="#1a3365" stroke-width="1.5"/>
+            <path d="M35 60 L50 28 L65 60 Z" fill="none" stroke="#1a3365" stroke-width="2.5"/>
+            <circle cx="50" cy="52" r="5" fill="#1a3365"/>
+            <text x="50" y="91" text-anchor="middle" font-size="6.5" font-weight="700" fill="#1a3365">INDIAN INSTITUTE OF TECHNOLOGY KANPUR</text>
+          </svg>
+        </div>
+
+        <!-- Right Signature -->
+        <div class="sig-block">
+          <svg class="sig-svg" width="140" height="44" viewBox="0 0 160 50">
+            <path d="M25 32 C38 14, 48 36, 58 24 C66 16, 75 34, 88 26 C100 20, 118 35, 135 24" fill="none" stroke="#1a237e" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div class="sig-name">Prof. Satyaki Roy</div>
+          <div class="sig-title">NPTEL Coordinator<br>IIT Kanpur</div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer-bar">
+        <div class="roll-no">Roll No: NPTEL26HS47S1255900369</div>
+
+        <div class="verify-box">
+          <!-- QR Code Vector -->
+          <svg width="42" height="42" viewBox="0 0 40 40" style="border: 1px solid #333; padding: 2px; background: #fff;">
+            <rect x="2" y="2" width="10" height="10" fill="none" stroke="#000" stroke-width="2"/>
+            <rect x="5" y="5" width="4" height="4" fill="#000"/>
+            <rect x="28" y="2" width="10" height="10" fill="none" stroke="#000" stroke-width="2"/>
+            <rect x="31" y="5" width="4" height="4" fill="#000"/>
+            <rect x="2" y="28" width="10" height="10" fill="none" stroke="#000" stroke-width="2"/>
+            <rect x="5" y="31" width="4" height="4" fill="#000"/>
+            <rect x="16" y="4" width="4" height="4" fill="#000"/>
+            <rect x="20" y="10" width="4" height="4" fill="#000"/>
+            <rect x="14" y="16" width="6" height="6" fill="#000"/>
+            <rect x="24" y="18" width="4" height="8" fill="#000"/>
+            <rect x="16" y="28" width="6" height="4" fill="#000"/>
+            <rect x="28" y="28" width="8" height="8" fill="#000"/>
+          </svg>
+          <div class="verify-text">To verify the certificate</div>
+        </div>
+
+        <div class="credits-text">No. of credits recommended: 3</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
